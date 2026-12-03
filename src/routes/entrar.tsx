@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Simbolo } from "@/components/layout/Marca";
+import { TelaEntrada } from "@/components/layout/TelaEntrada";
 import { TelaCarregando } from "@/components/feedback/TelaCarregando";
 import { FonteCliente, linkGeist } from "@/components/layout/FonteCliente";
 import { carregarAcesso, inicioDoPapel } from "@/lib/acesso";
@@ -68,9 +68,8 @@ function Entrar() {
   const [modo, setModo] = useState<"senha" | "link">("senha");
   const [email, setEmail] = useState(sugerido ?? "");
   return (
-    <div className="capa-escura flex min-h-dvh items-center justify-center px-4 py-10">
+    <TelaEntrada>
       <div className="w-full max-w-sm rounded-3xl bg-[#F5F5F2] p-7 text-hub-tinta shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:p-8">
-        <Simbolo tamanho={32} />
         {modo === "senha" ? (
           <FormSenha
             volta={volta}
@@ -83,7 +82,7 @@ function Entrar() {
           <FormLink email={email} aoMudarEmail={setEmail} aoVoltar={() => setModo("senha")} />
         )}
       </div>
-    </div>
+    </TelaEntrada>
   );
 }
 
@@ -158,7 +157,7 @@ function FormSenha({
   }
 
   return (
-    <form onSubmit={aoEnviar} noValidate className="mt-5 flex flex-col gap-4">
+    <form onSubmit={aoEnviar} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h1 className="font-marca text-[28px] font-extrabold leading-tight tracking-[-0.03em]">
           Entrar no seu portal
@@ -249,7 +248,7 @@ function FormLink({
 
   if (enviar.isSuccess)
     return (
-      <div className="mt-5 flex flex-col gap-2" role="status">
+      <div className="flex flex-col gap-2" role="status">
         <MailCheck className="size-6 text-[#145A37]" aria-hidden="true" />
         <h1 className="font-marca text-[28px] font-extrabold tracking-[-0.03em]">
           Confira seu e-mail
@@ -269,7 +268,7 @@ function FormLink({
     );
 
   return (
-    <form onSubmit={aoEnviar} noValidate className="mt-5 flex flex-col gap-4">
+    <form onSubmit={aoEnviar} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h1 className="font-marca text-[28px] font-extrabold leading-tight tracking-[-0.03em]">
           Criar ou trocar a senha

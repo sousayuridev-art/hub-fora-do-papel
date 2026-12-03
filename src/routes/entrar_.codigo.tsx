@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Simbolo } from "@/components/layout/Marca";
+import { TelaEntrada } from "@/components/layout/TelaEntrada";
 import { TelaCarregando } from "@/components/feedback/TelaCarregando";
 import { supabase } from "@/lib/supabase";
 import { mensagemDeSeguranca, nivelDaSessao, verificarCodigo } from "@/lib/seguranca";
@@ -62,12 +62,11 @@ function Codigo() {
   }
 
   return (
-    <div className="capa-escura flex min-h-dvh items-center justify-center px-4 py-10">
+    <TelaEntrada>
       <form
         onSubmit={aoEnviar}
         className="flex w-full max-w-sm flex-col gap-4 rounded-3xl bg-[#F5F5F2] p-7 text-hub-tinta shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] md:p-8"
       >
-        <Simbolo tamanho={32} />
         <div className="flex flex-col gap-1">
           <ShieldCheck className="size-6 text-[#145A37]" aria-hidden="true" />
           <h1 className="font-marca text-[28px] font-extrabold leading-tight tracking-[-0.03em]">
@@ -113,6 +112,6 @@ function Codigo() {
           Sair e entrar com outra conta
         </button>
       </form>
-    </div>
+    </TelaEntrada>
   );
 }
