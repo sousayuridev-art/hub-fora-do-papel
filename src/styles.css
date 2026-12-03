@@ -401,7 +401,7 @@
   position: absolute;
   right: clamp(48px, 8vw, 160px);
   bottom: calc(100% - var(--h));
-  width: clamp(320px, 32vw, 520px);
+  width: clamp(320px, 32vw, 640px);
   aspect-ratio: 1;
 }
 .entrada-papel {
@@ -483,7 +483,7 @@
   display: flex;
   flex: 1;
   align-items: center;
-  padding: 40px 24px 40px clamp(24px, 9vw, 150px);
+  padding: 40px 24px 40px clamp(24px, 10vw, 220px);
 }
 /* Borda de vidro do cartão (do conceito C). */
 .entrada-cartao {
